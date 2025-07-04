@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Portfolio</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for clean sans-serif, IBM Plex Mono for technical feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for the "technical document" aesthetic */
+        body {
+            font-family: 'Inter', sans-serif; /* Primary font */
+            background-color: #1a1a1a; /* Dark fallback background */
+            color: #e0e0e0; /* Light text */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            /* Custom image background for graph paper look */
+            background-image: url('background_3.png'); /* Replace with your image URL */
+            background-repeat: no-repeat; /* Ensures the image tiles to cover the background */
+            background-size: cover; /* Adjust this to control the size of your grid cells */
+            background-attachment: fixed;
+            background-position: center; /* Keeps the background fixed when scrolling */
+        }
+
+        /* General container styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            box-sizing: border-box; /* Include padding in element's total width and height */
+            flex-grow: 1; /* Allow container to grow and take available space */
+        }
+
+        /* Header styling */
+        header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-family: 'IBM Plex Mono', monospace; /* Monospace for logo/name */
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #000000;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero section styling */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 60vh; /* Takes up a good portion of the viewport height */
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for the section */
+            padding: 3rem;
+            margin-bottom: 4rem; /* Space below hero section */
+        }
+
+        .hero-section h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #000000;
+        }
+
+        .hero-section p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #000000;
+            margin-bottom: 2rem;
+        }
+
+        .hero-section .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 1px solid #ffffff;
+            color: #000000;
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 4px; /* Slightly rounded corners for buttons */
+        }
+
+        .hero-section .cta-button:hover {
+            background-color: #e0e0e0;
+            color: #1a1a1a;
+        }
+
+        /* Section common styling */
+        .section-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 2px;
+            background-color: #e0e0e0;
+        }
+
+        /* Projects section styling */
+        .projects-section {
+            padding: 2rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid columns */
+            gap: 2rem; /* Gap between grid items */
+        }
+
+        .project-card {
+            background-color: #2a2a2a; /* Slightly lighter dark background for cards */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-decoration: none; /* Remove underline from link */
+            color: inherit; /* Inherit text color */
+            border-radius: 4px; /* Slightly rounded corners for cards */
+            overflow: hidden; /* Ensure content stays within rounded corners */
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px); /* Subtle lift effect on hover */
+            border-color: #e0e0e0; /* Highlight border on hover */
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for project images */
+            object-fit: cover; /* Cover the area, cropping if necessary */
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Inner border for image */
+            border-radius: 2px; /* Slight rounding for image */
+        }
+
+        .project-card h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .project-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            line-height: 1.5;
+        }
+
+        /* Technical Studies Section Styling */
+        .technical-studies-section {
+            padding: 2rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .technical-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .study-card {
+            background-color: #2a2a2a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .study-card img {
+            width: 100%;
+            height: 250px; /* Slightly taller for detailed drawings */
+            object-fit: contain; /* Contain the image within the area, show full image */
+            background-color: #1a1a1a; /* Dark background for the image area */
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+        }
+
+        .study-card h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .study-card p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.5;
+        }
+
+
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #808080;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero-section {
+                padding: 2rem;
+                min-height: 50vh;
+                margin-bottom: 2rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .project-grid, .technical-studies-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+
+            header .logo {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                Spatial Data Science // Cartography
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#technical-studies">Studies</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero-section">
+                <h1>ROBB YOUNG.</h1>
+                <p>
+                    A portfolio showcasing innovative architectural solutions, meticulous planning, and a commitment to functional aesthetics. Explore a collection of works defined by clarity, structure, and thoughtful integration.
+                </p>
+                <a href="#projects" class="cta-button">View Work</a>
+            </section>
+
+            <section id="projects" class="projects-section">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="project-grid">
+                    <!-- Project Card 1 -->
+                    <a href="#project-detail-1" class="project-card">
+                        <img src="https://placehold.co/600x400/2a2a2a/e0e0e0?text=PROJECT+01" alt="Project 01 Placeholder Image">
+                        <h3>Urban Renewal Complex</h3>
+                        <p>A multi-phase urban development project focusing on sustainable design and community integration.</p>
+                    </a>
+
+                    <!-- Project Card 2 -->
+                    <a href="#project-detail-2" class="project-card">
+                        <img src="https://placehold.co/600x400/2a2a2a/e0e0e0?text=PROJECT+02" alt="Project 02 Placeholder Image">
+                        <h3>Eco-Friendly Residence</h3>
+                        <p>Innovative residential design emphasizing passive energy strategies and natural material use.</p>
+                    </a>
+
+                    <!-- Project Card 3 -->
+                    <a href="#project-detail-3" class="project-card">
+                        <img src="https://placehold.co/600x400/2a2a2a/e0e0e0?text=PROJECT+03" alt="Project 03 Placeholder Image">
+                        <h3>Commercial Hub Redesign</h3>
+                        <p>Modernization of a commercial district, enhancing pedestrian flow and public spaces.</p>
+                    </a>
+
+                    <!-- Project Card 4 -->
+                    <a href="#project-detail-4" class="project-card">
+                        <img src="https://placehold.co/600x400/2a2a2a/e0e0e0?text=PROJECT+04" alt="Project 04 Placeholder Image">
+                        <h3>Cultural Center Expansion</h3>
+                        <p>Expansion of an existing cultural institution, blending contemporary design with historical context.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section id="technical-studies" class="technical-studies-section">
+                <h2 class="section-title">Technical Studies</h2>
+                <div class="technical-studies-grid">
+                    <!-- Contour Lines Study -->
+                    <div class="study-card">
+                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=CONTOUR+LINES+STUDY" alt="Contour Lines Study Image">
+                        <h3>Topographical Analysis: Canyon</h3>
+                        <p>Detailed study of a canyon's topography, illustrating elevation changes through precise contour lines.</p>
+                    </div>
+
+                    <!-- Architectural Drawing 1 -->
+                    <div class="study-card">
+                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=ARCHITECTURAL+PLAN" alt="Architectural Plan Image">
+                        <h3>Residential Floor Plan: Level 1</h3>
+                        <p>An intricate architectural drawing showcasing the ground floor layout, dimensions, and spatial relationships.</p>
+                    </div>
+
+                    <!-- Architectural Drawing 2 -->
+                    <div class="study-card">
+                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=BUILDING+SECTION" alt="Building Section Image">
+                        <h3>Building Section: Verticality</h3>
+                        <p>A cross-sectional view of a building, highlighting structural elements and vertical circulation.</p>
+                    </div>
+
+                    <!-- Architectural Drawing 3 -->
+                    <div class="study-card">
+                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=ELEVATION+DETAIL" alt="Elevation Detail Image">
+                        <h3>Facade Elevation: Materiality</h3>
+                        <p>Detailed elevation drawing focusing on facade elements, material transitions, and fenestration.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2025 [Your Name]. All rights reserved.
+    </footer>
+</body>
+</html>
