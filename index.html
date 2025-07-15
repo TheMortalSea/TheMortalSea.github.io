@@ -20,11 +20,17 @@
             flex-direction: column;
             min-height: 100vh;
             /* Custom image background for graph paper look */
-            background-image: url('background_4.png'); /* Replace with your image URL */
+            background-image: url('Test_1.png'); /* Replace with your image URL */
             background-repeat: no-repeat; /* Ensures the image tiles to cover the background */
             background-size: cover; /* Adjust this to control the size of your grid cells */
             background-attachment: scroll;
             background-position: center; /* Keeps the background fixed when scrolling */
+        }
+
+        @media (orientation: portrait) {
+            body {
+                background-image: url('CaCoastMap2.png');
+            }
         }
 
         /* General container styling */
@@ -39,6 +45,7 @@
         /* Header styling */
         header {
             border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
             padding-bottom: 2rem;
             margin-bottom: -2rem;
             display: flex;
@@ -55,7 +62,7 @@
         }
 
         nav ul {
-            list-style: none;
+            list-style: none; 
             padding: 0;
             margin: 0;
             display: flex;
@@ -63,7 +70,8 @@
         }
 
         nav a {
-            color: #0b0b0b;
+            color: #000000;
+            background-color: #ffffff;
             text-decoration: none;
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 0.9rem;
@@ -86,7 +94,7 @@
         }
 
         nav a:hover {
-            color: #000000;
+            color: #ffffff;
         }
 
         nav a:hover::after {
@@ -408,38 +416,17 @@
                 </div>
             </section>
 
-            <section id="technical-studies" class="technical-studies-section">
-                <h2 class="section-title">Technical Studies</h2>
-                <div class="technical-studies-grid">
-                    <!-- Contour Lines Study -->
-                    <div class="study-card">
-                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=CONTOUR+LINES+STUDY" alt="Contour Lines Study Image">
-                        <h3>Topographical Analysis: Canyon</h3>
-                        <p>Detailed study of a canyon's topography, illustrating elevation changes through precise contour lines.</p>
-                    </div>
-
-                    <!-- Architectural Drawing 1 -->
-                    <div class="study-card">
-                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=ARCHITECTURAL+PLAN" alt="Architectural Plan Image">
-                        <h3>Residential Floor Plan: Level 1</h3>
-                        <p>An intricate architectural drawing showcasing the ground floor layout, dimensions, and spatial relationships.</p>
-                    </div>
-
-                    <!-- Architectural Drawing 2 -->
-                    <div class="study-card">
-                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=BUILDING+SECTION" alt="Building Section Image">
-                        <h3>Building Section: Verticality</h3>
-                        <p>A cross-sectional view of a building, highlighting structural elements and vertical circulation.</p>
-                    </div>
-
-                    <!-- Architectural Drawing 3 -->
-                    <div class="study-card">
-                        <img src="https://placehold.co/600x400/1a1a1a/e0e0e0?text=ELEVATION+DETAIL" alt="Elevation Detail Image">
-                        <h3>Facade Elevation: Materiality</h3>
-                        <p>Detailed elevation drawing focusing on facade elements, material transitions, and fenestration.</p>
-                    </div>
+            <section id="map-gallery" class="image-gallery-section">
+                <h2 class="section-title">Map Gallery</h2>
+                <div class="image-grid">
+                    <img src="Test_1.png" alt="Map 1 Description">
+                    <img src="MontereyMap.png" alt="Map 2 Description">
+                    <img src="map3.png" alt="Map 3 Description">
+                    <img src="map4.png" alt="Map 4 Description">
+                    <img src="map5.png" alt="Map 5 Description">
                 </div>
             </section>
+
         </main>
     </div>
 
