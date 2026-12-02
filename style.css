@@ -3,7 +3,7 @@
   :root { --bg:#151515; --fg:#ddd; --muted:#999; --link:#8ab4ff; --visited:#c3a6e8; --rule:#444; }
 }
 body { max-width:65ch; margin:2rem auto; padding:0 1rem; background:var(--bg); color:var(--fg);
-  font-family:Georgia, "Times New Roman", serif; line-height:1.6; }
+  font-family:Georgia, "Helvetica Neue", sans-serif; line-height:1.6; }
 a { color:var(--link); } a:visited { color:var(--visited); }
 h1,h2,h3 { line-height:1.25; }
 nav { border-bottom:1px solid var(--rule); padding-bottom:.5rem; margin-bottom:1.5rem; }
